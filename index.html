@@ -6,60 +6,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MP Smart Grievance Analytics</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f3f6fc;color:#202b42}
-header{background:#152c50;color:white;padding:20px 5%;
-display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-header h2{font-size:21px}
-header p{font-size:12px;color:#b9d0ed;margin-top:5px}
-.container{padding:25px 5%;max-width:1500px;margin:auto}
-.welcome{margin-bottom:22px}
-.welcome h1{font-size:25px;margin-bottom:8px}
-.welcome p{color:#718096}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#20304a}
+header{background:#142d50;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h2{margin:0;font-size:21px}
+header p{font-size:12px;color:#c5d7ed;margin:5px 0 0}
+.container{max-width:1400px;margin:auto;padding:25px 4%}
+.muted{color:#75849a;font-size:13px}
+h1{font-size:26px}
+h2{font-size:19px}
+.card{background:white;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 3px 15px #142d500c}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.card{background:white;padding:20px;border-radius:12px;
-box-shadow:0 3px 14px #1c31500d}
-.stat{font-size:27px;font-weight:bold;margin:12px 0}
-.muted{font-size:13px;color:#718096}
-.green{color:#15966a}.orange{color:#d78a25}
-.red{color:#dc5353}.blue{color:#3477d4}
-.section{margin-top:25px}
-.section h2{font-size:19px;margin-bottom:15px}
-.layout{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
-.bar-row{margin:17px 0}
-.bar-label{display:flex;justify-content:space-between;
-font-size:13px;margin-bottom:7px}
+.stat{font-size:29px;font-weight:bold;margin:12px 0}
+.blue{color:#2874ce}.green{color:#159568}.orange{color:#d38a25}.red{color:#d95353}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #dce3ed;border-radius:7px;margin:7px 0 13px;font-size:14px;background:white}
+textarea{min-height:90px}
+label{font-size:13px;font-weight:bold}
+button{border:0;border-radius:7px;background:#286bc4;color:white;padding:11px 16px;cursor:pointer;font-weight:bold;margin:3px}
+button:hover{background:#174e91}
+.secondary{background:#e9f1fc;color:#286bc4}
+.danger{background:#d95353}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.barrow{margin:16px 0}
+.barlabel{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}
 .bar{height:10px;background:#edf1f7;border-radius:10px;overflow:hidden}
-.fill{height:100%;border-radius:10px;background:#377bd5}
-select,input,textarea{padding:11px;border:1px solid #dce3ee;
-border-radius:7px;font-size:14px;background:white;max-width:100%}
-button{border:0;border-radius:7px;padding:11px 17px;
-background:#286bc4;color:white;cursor:pointer;font-weight:bold}
-button:hover{background:#174f99}
-button.secondary{background:#e9f1fc;color:#286bc4}
-button.danger{background:#d95353}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:13px;border-bottom:1px solid #edf0f5;
-font-size:13px}
-th{color:#61718a;background:#f7f9fc}
-.table-wrap{overflow-x:auto}
-.status{padding:5px 9px;border-radius:20px;font-size:11px;
-background:#fff0d9;color:#a46a16}
-.status.resolved{background:#e1f7eb;color:#15814c}
-.status.review{background:#e5efff;color:#286bc4}
-.recommend{border-left:4px solid #3477d4;padding:13px;
-background:#f4f8ff;border-radius:5px;margin:12px 0;font-size:14px}
-textarea{width:100%;min-height:100px;margin:10px 0}
+.fill{height:100%;background:#347bd2;border-radius:10px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:750px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #edf0f5;font-size:13px}
+th{background:#f6f8fc;color:#61718a}
+.badge{padding:5px 9px;border-radius:20px;background:#fff0d9;color:#a56d17;font-size:11px}
+.done{background:#e1f7eb;color:#168653}
+.recommend{background:#f1f6ff;border-left:4px solid #347bd2;padding:13px;margin:12px 0;border-radius:5px;font-size:14px}
 footer{text-align:center;padding:25px;color:#8290a5;font-size:12px}
-@media(max-width:800px){
-.grid{grid-template-columns:repeat(2,1fr)}
-.layout{grid-template-columns:1fr}
-}
-@media(max-width:480px){
-.grid{grid-template-columns:1fr}
-.container{padding:18px 4%}
-}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}.container{padding:15px 3%}}
 </style>
 </head>
 <body>
@@ -67,239 +50,389 @@ footer{text-align:center;padding:25px;color:#8290a5;font-size:12px}
 <header>
  <div>
   <h2>🏛 MP Smart Grievance Analytics</h2>
-  <p>Madhya Pradesh | AI-Powered Public Service Analytics</p>
+  <p>Madhya Pradesh | Public Service Intelligence</p>
  </div>
- <div>ADMIN PANEL | DEMO</div>
+ <div>VERSION 3.0</div>
 </header>
 
 <main class="container">
 
-<div class="welcome">
- <h1>Grievance Intelligence Dashboard</h1>
- <p>Identify recurring problems. Discover root causes.
- Recommend preventive actions.</p>
+<h1>Grievance Analytics Dashboard</h1>
+<p class="muted">Monitor complaints, discover patterns and recommend preventive action.</p>
+
+<div class="card">
+ <b>Demo Project</b>
+ <p class="muted">This prototype uses fictional sample records and local browser storage. It is not connected to CM Helpline 181.</p>
 </div>
 
 <div class="grid">
  <div class="card">
   <div class="muted">Total Complaints</div>
-  <div class="stat blue" id="total">1,250</div>
-  <div class="muted">Sample dataset</div>
+  <div class="stat blue" id="total">0</div>
  </div>
  <div class="card">
-  <div class="muted">Pending Complaints</div>
-  <div class="stat orange" id="pending">320</div>
-  <div class="muted">Awaiting resolution</div>
+  <div class="muted">Pending</div>
+  <div class="stat orange" id="pending">0</div>
  </div>
  <div class="card">
-  <div class="muted">Resolved Complaints</div>
-  <div class="stat green" id="resolved">850</div>
-  <div class="muted">Marked resolved</div>
+  <div class="muted">Resolved</div>
+  <div class="stat green" id="resolved">0</div>
  </div>
  <div class="card">
   <div class="muted">Repeat Complaints</div>
-  <div class="stat red" id="repeat">80</div>
-  <div class="muted">Require investigation</div>
+  <div class="stat red" id="repeat">0</div>
  </div>
 </div>
 
-<div class="section layout">
-
- <div class="card">
-  <h2>Department-wise Complaints</h2>
+<div class="layout">
+ <section class="card">
+  <h2>Department Analytics</h2>
   <div id="departmentChart"></div>
- </div>
-
- <div class="card">
-  <h2>Potential Root Causes</h2>
-  <div class="recommend">
-   <b>Water Supply</b>
-   <p>Repeated water supply complaints.
-   Investigate maintenance and supply schedules.</p>
-  </div>
-  <div class="recommend">
-   <b>Electricity</b>
-   <p>Repeated power complaints.
-   Review local maintenance records.</p>
-  </div>
-  <div class="recommend">
-   <b>Road Department</b>
-   <p>Road repair complaints.
-   Inspect recurring problem locations.</p>
-  </div>
- </div>
-
+ </section>
+ <section class="card">
+  <h2>District Analytics</h2>
+  <div id="districtChart"></div>
+ </section>
 </div>
 
-<div class="section card">
- <h2>Complaint Management</h2>
- <div class="actions">
-  <input id="search" placeholder="Search complaint or district..."
-   oninput="renderTable()">
-  <select id="filter" onchange="renderTable()">
+<section class="card">
+ <h2>➕ Add New Complaint</h2>
+ <form id="complaintForm">
+  <div class="row">
+   <div>
+    <label>District</label>
+    <input id="district" required maxlength="60" placeholder="e.g. Bhopal">
+   </div>
+   <div>
+    <label>Department</label>
+    <select id="department" required>
+     <option value="">Select Department</option>
+     <option>Water Supply</option>
+     <option>Electricity</option>
+     <option>Road</option>
+     <option>Health</option>
+     <option>Education</option>
+     <option>Other</option>
+    </select>
+   </div>
+  </div>
+  <label>Complaint Description</label>
+  <textarea id="description" required maxlength="2000" placeholder="शिकायत यहाँ लिखें / Enter complaint here"></textarea>
+  <div class="row">
+   <div>
+    <label>Repeat Complaint?</label>
+    <select id="repeatFlag">
+     <option>No</option>
+     <option>Yes</option>
+    </select>
+   </div>
+   <div>
+    <label>Status</label>
+    <select id="status">
+     <option>Pending</option>
+     <option>Resolved</option>
+    </select>
+   </div>
+  </div>
+  <button type="submit">Save Complaint</button>
+  <span id="formMessage" class="muted"></span>
+ </form>
+</section>
+
+<section class="card">
+ <h2>Complaint Records</h2>
+ <div class="row">
+  <input id="search" placeholder="Search district or complaint">
+  <select id="filterDepartment">
    <option value="All">All Departments</option>
    <option>Water Supply</option>
    <option>Electricity</option>
    <option>Road</option>
    <option>Health</option>
+   <option>Education</option>
+   <option>Other</option>
   </select>
  </div>
-
- <div class="table-wrap">
+ <div class="actions">
+  <button onclick="exportCSV()">Export CSV</button>
+  <button class="secondary" onclick="document.getElementById('csvFile').click()">Import CSV</button>
+  <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
+ </div>
+ <div class="tablewrap">
   <table>
    <thead>
     <tr>
      <th>ID</th><th>District</th><th>Department</th>
-     <th>Complaint</th><th>Status</th><th>Repeat</th>
+     <th>Description</th><th>Repeat</th><th>Status</th><th>Action</th>
     </tr>
    </thead>
    <tbody id="complaintTable"></tbody>
   </table>
  </div>
-</div>
+</section>
 
-<div class="section card">
- <h2>AI Complaint Analyzer (Demo)</h2>
- <p class="muted">Enter a sample complaint in Hindi or English.</p>
- <textarea id="complaintText"
- placeholder="Example: हमारे क्षेत्र में कई दिनों से पानी नहीं आ रहा है।"></textarea>
- <button onclick="analyzeComplaint()">Analyze Complaint</button>
- <div id="analysisResult"></div>
-</div>
+<section class="card">
+ <h2>🔍 Potential Root Cause Analysis</h2>
+ <p class="muted">Keyword-based demo analysis. Findings must be reviewed by a human officer.</p>
+ <div id="rootCauses"></div>
+</section>
 
-<div class="section card">
- <h2>Preventive Action Recommendations</h2>
- <p class="muted">Suggested actions based on demo complaint patterns.</p>
- <div class="recommend">
-  <b>Action 1:</b> Investigate locations with repeated complaints.
- </div>
- <div class="recommend">
-  <b>Action 2:</b> Review departmental service standards.
- </div>
- <div class="recommend">
-  <b>Action 3:</b> Track whether preventive actions reduce repeat complaints.
- </div>
- <div class="recommend">
-  <b>Action 4:</b> Ask officers to review and validate AI findings.
- </div>
-</div>
+<section class="card">
+ <h2>Preventive Action Suggestions</h2>
+ <div id="recommendations"></div>
+</section>
 
 </main>
 
 <footer>
- MP Smart Grievance Analytics | College Project Prototype |
- Uses fictional demonstration data only
+ MP Smart Grievance Analytics | Version 3.0 | Educational Prototype
 </footer>
 
 <script>
-const complaints = [
- {id:101,district:"Bhopal",dept:"Water Supply",
-  text:"Water supply not available",status:"Pending",repeat:"Yes"},
- {id:102,district:"Indore",dept:"Electricity",
-  text:"Frequent power cuts",status:"Resolved",repeat:"Yes"},
- {id:103,district:"Jabalpur",dept:"Road",
-  text:"Damaged road",status:"Pending",repeat:"No"},
- {id:104,district:"Bhopal",dept:"Water Supply",
-  text:"Low water pressure",status:"Pending",repeat:"Yes"},
- {id:105,district:"Gwalior",dept:"Health",
-  text:"Hospital service delay",status:"Resolved",repeat:"No"},
- {id:106,district:"Indore",dept:"Road",
-  text:"Road repair required",status:"Resolved",repeat:"Yes"},
- {id:107,district:"Ujjain",dept:"Electricity",
-  text:"Electricity interruption",status:"Pending",repeat:"No"},
- {id:108,district:"Bhopal",dept:"Health",
-  text:"Medicine availability issue",status:"Resolved",repeat:"No"}
+const KEY="mp_grievance_v3";
+
+const sample=[
+ {id:"MP001",district:"Bhopal",department:"Water Supply",description:"Water supply not available",repeatFlag:"Yes",status:"Pending"},
+ {id:"MP002",district:"Indore",department:"Electricity",description:"Frequent power cuts",repeatFlag:"Yes",status:"Resolved"},
+ {id:"MP003",district:"Jabalpur",department:"Road",description:"Damaged road repair required",repeatFlag:"No",status:"Pending"},
+ {id:"MP004",district:"Bhopal",department:"Water Supply",description:"Low water pressure",repeatFlag:"Yes",status:"Pending"},
+ {id:"MP005",district:"Gwalior",department:"Health",description:"Hospital service delay",repeatFlag:"No",status:"Resolved"},
+ {id:"MP006",district:"Indore",department:"Road",description:"Road repair issue",repeatFlag:"Yes",status:"Resolved"}
 ];
+
+let records=[];
+try{
+ const saved=localStorage.getItem(KEY);
+ records=saved?JSON.parse(saved):sample;
+ if(!Array.isArray(records))records=sample;
+}catch(e){records=sample;}
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(records));
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function stats(){
+ const total=records.length;
+ document.getElementById("total").textContent=total;
+ document.getElementById("pending").textContent=
+  records.filter(x=>x.status==="Pending").length;
+ document.getElementById("resolved").textContent=
+  records.filter(x=>x.status==="Resolved").length;
+ document.getElementById("repeat").textContent=
+  records.filter(x=>x.repeatFlag==="Yes").length;
+}
+
+function drawChart(elementId,field){
+ const counts={};
+ records.forEach(x=>{
+  const name=x[field]||"Unknown";
+  counts[name]=(counts[name]||0)+1;
+ });
+ const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+ const max=Math.max(1,...sorted.map(x=>x[1]));
+ document.getElementById(elementId).innerHTML=
+ sorted.length?sorted.map(([name,count])=>`
+  <div class="barrow">
+   <div class="barlabel">
+    <span>${escapeHTML(name)}</span><b>${count}</b>
+   </div>
+   <div class="bar">
+    <div class="fill" style="width:${count/max*100}%"></div>
+   </div>
+  </div>`).join(""):"<p>No data available.</p>";
+}
 
 function renderTable(){
  const search=document.getElementById("search").value.toLowerCase();
- const filter=document.getElementById("filter").value;
+ const dept=document.getElementById("filterDepartment").value;
 
- const data=complaints.filter(c=>
-  (filter==="All"||c.dept===filter) &&
-  (c.district.toLowerCase().includes(search)||
-   c.text.toLowerCase().includes(search)||
-   c.id.toString().includes(search))
+ const filtered=records.filter(x=>
+  (dept==="All"||x.department===dept)&&
+  [x.id,x.district,x.description,x.department]
+   .some(v=>String(v||"").toLowerCase().includes(search))
  );
 
  document.getElementById("complaintTable").innerHTML=
- data.map(c=>`
+ filtered.length?filtered.map(x=>`
  <tr>
-  <td>${c.id}</td>
-  <td>${c.district}</td>
-  <td>${c.dept}</td>
-  <td>${c.text}</td>
-  <td><span class="status ${c.status==="Resolved"?"resolved":""}">
-  ${c.status}</span></td>
-  <td>${c.repeat}</td>
- </tr>`).join("") || 
- '<tr><td colspan="6">No complaints found.</td></tr>';
+  <td>${escapeHTML(x.id)}</td>
+  <td>${escapeHTML(x.district)}</td>
+  <td>${escapeHTML(x.department)}</td>
+  <td>${escapeHTML(x.description)}</td>
+  <td>${escapeHTML(x.repeatFlag)}</td>
+  <td><span class="badge ${x.status==="Resolved"?"done":""}">
+   ${escapeHTML(x.status)}</span></td>
+  <td>
+   <button class="secondary" data-action="toggle" data-id="${escapeHTML(x.id)}">
+    ${x.status==="Resolved"?"Reopen":"Resolve"}
+   </button>
+   <button class="danger" data-action="delete" data-id="${escapeHTML(x.id)}">Delete</button>
+  </td>
+ </tr>`).join(""):'<tr><td colspan="7">No records found.</td></tr>';
 }
 
-const departments=[
- {name:"Water Supply",value:85},
- {name:"Electricity",value:70},
- {name:"Road",value:55},
- {name:"Health",value:35}
-];
+function analyze(){
+ const groups={};
+ const rules=[
+  {name:"Water Supply",words:["water","पानी","जल","pipeline","पाइप"]},
+  {name:"Electricity",words:["electricity","power","बिजली","बिजली कटौती"]},
+  {name:"Road",words:["road","सड़क","रास्ता","pothole"]},
+  {name:"Health",words:["hospital","health","अस्पताल","स्वास्थ्य","दवा"]},
+  {name:"Education",words:["school","education","स्कूल","शिक्षा"]}
+ ];
 
-document.getElementById("departmentChart").innerHTML=
-departments.map(d=>`
- <div class="bar-row">
-  <div class="bar-label">
-   <span>${d.name}</span><b>${d.value}%</b>
-  </div>
-  <div class="bar">
-   <div class="fill" style="width:${d.value}%"></div>
-  </div>
- </div>`).join("");
+ records.forEach(x=>{
+  const t=(x.description||"").toLowerCase();
+  const match=rules.find(r=>r.words.some(w=>t.includes(w)));
+  const group=match?match.name:"Other / Manual Review";
+  groups[group]=(groups[group]||0)+1;
+ });
 
-function analyzeComplaint(){
- const text=document.getElementById("complaintText").value.trim();
- const result=document.getElementById("analysisResult");
-
- if(!text){
-  result.innerHTML="<p>Please enter a complaint first.</p>";
-  return;
- }
-
- const t=text.toLowerCase();
- let department="General";
- let cause="Needs manual review";
- let action="Send for departmental review";
-
- if(t.includes("पानी")||t.includes("water")){
-  department="Water Supply";
-  cause="Possible water supply or pipeline issue";
-  action="Review water supply schedules and maintenance";
- }
- else if(t.includes("बिजली")||t.includes("electricity")||t.includes("power")){
-  department="Electricity";
-  cause="Possible electricity interruption";
-  action="Review local power maintenance records";
- }
- else if(t.includes("सड़क")||t.includes("road")){
-  department="Road";
-  cause="Possible road maintenance issue";
-  action="Arrange a location inspection";
- }
- else if(t.includes("अस्पताल")||t.includes("health")){
-  department="Health";
-  cause="Possible healthcare service issue";
-  action="Review service availability and staffing";
- }
-
- result.innerHTML=`
+ document.getElementById("rootCauses").innerHTML=
+ Object.entries(groups).sort((a,b)=>b[1]-a[1]).map(([name,count])=>`
  <div class="recommend">
-  <h3>Analysis Result</h3><br>
-  <p><b>Department:</b> ${department}</p><br>
-  <p><b>Possible Root Cause:</b> ${cause}</p><br>
-  <p><b>Suggested Intervention:</b> ${action}</p><br>
-  <p><b>Review Status:</b> Human verification required</p>
- </div>`;
+  <b>${escapeHTML(name)}</b>
+  <p>${count} complaint(s) matched this keyword group.</p>
+  <span class="muted">This is a potential pattern, not a confirmed root cause.</span>
+ </div>`).join("")||"No complaint data.";
+
+ const suggestions={
+  "Water Supply":"Review water supply schedules, pipeline maintenance and recurring service locations.",
+  "Electricity":"Review interruption reports and maintenance records.",
+  "Road":"Inspect recurring road repair locations and maintenance schedules.",
+  "Health":"Review facility-level service availability and medicine supply.",
+  "Education":"Review school facilities and service delivery.",
+  "Other / Manual Review":"Request manual review to identify the appropriate service department."
+ };
+
+ document.getElementById("recommendations").innerHTML=
+ Object.entries(groups).map(([name,count])=>`
+ <div class="recommend">
+  <b>${escapeHTML(name)} (${count})</b>
+  <p>${escapeHTML(suggestions[name])}</p>
+ </div>`).join("");
 }
 
-renderTable();
+function render(){
+ stats();
+ drawChart("departmentChart","department");
+ drawChart("districtChart","district");
+ renderTable();
+ analyze();
+}
+
+document.getElementById("complaintForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const item={
+  id:"MP"+Date.now(),
+  district:document.getElementById("district").value.trim(),
+  department:document.getElementById("department").value,
+  description:document.getElementById("description").value.trim(),
+  repeatFlag:document.getElementById("repeatFlag").value,
+  status:document.getElementById("status").value
+ };
+ if(!item.district||!item.description)return;
+ records.unshift(item);
+ save();
+ render();
+ e.target.reset();
+ document.getElementById("formMessage").textContent="Saved successfully!";
+});
+
+document.getElementById("search").addEventListener("input",renderTable);
+document.getElementById("filterDepartment").addEventListener("change",renderTable);
+
+document.getElementById("complaintTable").addEventListener("click",e=>{
+ const btn=e.target.closest("button[data-action]");
+ if(!btn)return;
+ const item=records.find(x=>x.id===btn.dataset.id);
+ if(!item)return;
+
+ if(btn.dataset.action==="toggle"){
+  item.status=item.status==="Resolved"?"Pending":"Resolved";
+ }else if(btn.dataset.action==="delete"){
+  if(!confirm("Delete this record?"))return;
+  records=records.filter(x=>x.id!==item.id);
+ }
+ save();
+ render();
+});
+
+function csvCell(v){
+ return '"'+String(v??"").replace(/"/g,'""')+'"';
+}
+
+function exportCSV(){
+ const fields=["id","district","department","description","repeatFlag","status"];
+ const lines=[fields.join(",")];
+ records.forEach(x=>lines.push(fields.map(k=>csvCell(x[k])).join(",")));
+ const blob=new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="mp-grievance-report.csv";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+function parseCSV(text){
+ const rows=[];
+ let row=[],value="",quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(c==='"'&&quoted&&text[i+1]==='"'){value+='"';i++;}
+  else if(c==='"'){quoted=!quoted;}
+  else if(c===","&&!quoted){row.push(value);value="";}
+  else if((c==="\n"||c==="\r")&&!quoted){
+   if(c==="\r"&&text[i+1]==="\n")i++;
+   row.push(value);rows.push(row);row=[];value="";
+  }else value+=c;
+ }
+ if(value.length||row.length){row.push(value);rows.push(row);}
+ return rows;
+}
+
+document.getElementById("csvFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ try{
+  const rows=parseCSV(await file.text());
+  const headers=rows.shift().map(x=>x.trim().toLowerCase().replace(/^\uFEFF/,""));
+  const required=["district","department","description","repeatflag","status"];
+  if(!required.every(x=>headers.includes(x)))throw Error("Invalid CSV columns");
+
+  const imported=rows.filter(r=>r.some(v=>v.trim())).map((r,i)=>{
+   const obj={};
+   headers.forEach((h,j)=>obj[h]=r[j]||"");
+   if(!obj.district.trim()||!obj.description.trim())throw Error("Missing data in row "+(i+2));
+   if(obj.description.length>2000)throw Error("Description too long");
+   if(!["Yes","No"].includes(obj.repeatflag))throw Error("Invalid repeat flag");
+   if(!["Pending","Resolved"].includes(obj.status))throw Error("Invalid status");
+   return {
+    id:"IMP"+Date.now()+"_"+i,
+    district:obj.district.trim(),
+    department:obj.department.trim(),
+    description:obj.description.trim(),
+    repeatFlag:obj.repeatflag,
+    status:obj.status
+   };
+  });
+  if(!imported.length)throw Error("No records found");
+  if(!confirm("Import "+imported.length+" records?"))return;
+  records=[...imported,...records];
+  save();render();
+  alert("CSV import successful!");
+ }catch(err){alert("Import failed: "+err.message);}
+ finally{e.target.value="";}
+});
+
+render();
 </script>
 </body>
 </html>

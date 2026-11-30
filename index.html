@@ -97,46 +97,82 @@ footer{text-align:center;padding:25px;color:#8290a5;font-size:12px}
 
 <section class="card">
  <h2>➕ Add New Complaint</h2>
- <form id="complaintForm">
+
+<form id="complaintForm">
+
   <div class="row">
-   <div>
-    <label>District</label>
-    <input id="district" required maxlength="60" placeholder="e.g. Bhopal">
-   </div>
-   <div>
-    <label>Department</label>
-    <select id="department" required>
-     <option value="">Select Department</option>
-     <option>Water Supply</option>
-     <option>Electricity</option>
-     <option>Road</option>
-     <option>Health</option>
-     <option>Education</option>
-     <option>Other</option>
-    </select>
-   </div>
+    <div>
+      <label>Complainant Name / शिकायतकर्ता का नाम</label>
+      <input
+        id="complainantName"
+        type="text"
+        placeholder="Enter full name"
+        maxlength="80"
+        required>
+    </div>
+
+    <div>
+      <label>Mobile Number / मोबाइल नंबर</label>
+      <input
+        id="mobile"
+        type="tel"
+        placeholder="Enter 10 digit mobile number"
+        maxlength="10"
+        pattern="[6-9][0-9]{9}"
+        required>
+    </div>
   </div>
-  <label>Complaint Description</label>
-  <textarea id="description" required maxlength="2000" placeholder="शिकायत यहाँ लिखें / Enter complaint here"></textarea>
+
   <div class="row">
-   <div>
-    <label>Repeat Complaint?</label>
-    <select id="repeatFlag">
-     <option>No</option>
-     <option>Yes</option>
-    </select>
-   </div>
-   <div>
-    <label>Status</label>
-    <select id="status">
-     <option>Pending</option>
-     <option>Resolved</option>
-    </select>
-   </div>
+    <div>
+      <label>District / जिला</label>
+      <input id="district"
+        required maxlength="60"
+        placeholder="e.g. Bhopal">
+    </div>
+
+    <div>
+      <label>Department / विभाग</label>
+      <select id="department" required>
+        <option value="">Select Department</option>
+        <option>Water Supply</option>
+        <option>Electricity</option>
+        <option>Road</option>
+        <option>Health</option>
+        <option>Education</option>
+        <option>Other</option>
+      </select>
+    </div>
   </div>
+
+  <label>Complaint Description / शिकायत का विवरण</label>
+  <textarea id="description"
+    required maxlength="2000"
+    placeholder="अपनी शिकायत यहाँ लिखें..."></textarea>
+
+  <div class="row">
+    <div>
+      <label>Repeat Complaint?</label>
+      <select id="repeatFlag">
+        <option>No</option>
+        <option>Yes</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Status</label>
+      <select id="status">
+        <option>Pending</option>
+        <option>Resolved</option>
+      </select>
+    </div>
+  </div>
+
   <button type="submit">Save Complaint</button>
   <span id="formMessage" class="muted"></span>
- </form>
+
+</form>
+
 </section>
 
 <section class="card">
@@ -329,9 +365,51 @@ function render(){
 
 document.getElementById("complaintForm").addEventListener("submit",e=>{
  e.preventDefault();
- const item={
-  id:"MP"+Date.now(),
-  district:document.getElementById("district").value.trim(),
+
+const item = {
+  id: "MP" + Date.now(),
+
+  complainantName:
+    document.getElementById("complainantName").value.trim(),
+
+  mobile:
+    document.getElementById("mobile").value.trim(),
+
+  district:
+    document.getElementById("district").value.trim(),
+
+  department:
+    document.getElementById("department").value,
+
+  description:
+    document.getElementById("description").value.trim(),
+
+  repeatFlag:
+    document.getElementById("repeatFlag").value,
+
+  status:
+    document.getElementById("status").value
+};
+
+if (
+  !item.complainantName ||
+  !/^[6-9][0-9]{9}$/.test(item.mobile) ||
+  !item.district ||
+  !item.description
+) {
+  alert("Please enter valid complaint details.");
+  return;
+}
+
+records.unshift(item);
+save();
+render();
+
+e.target.reset();
+
+document.getElementById("formMessage").textContent =
+  "Complaint saved successfully!";
+
   department:document.getElementById("department").value,
   description:document.getElementById("description").value.trim(),
   repeatFlag:document.getElementById("repeatFlag").value,
@@ -369,7 +447,16 @@ function csvCell(v){
 }
 
 function exportCSV(){
- const fields=["id","district","department","description","repeatFlag","status"];
+ const fields = [
+  "id",
+  "complainantName",
+  "mobile",
+  "district",
+  "department",
+  "description",
+  "repeatFlag",
+  "status"
+];
  const lines=[fields.join(",")];
  records.forEach(x=>lines.push(fields.map(k=>csvCell(x[k])).join(",")));
  const blob=new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});

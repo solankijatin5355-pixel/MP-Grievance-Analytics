@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MP Smart Grievance Analytics</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fc;color:#202b42}
+header{background:#152c50;color:white;padding:20px 5%;
+display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h2{font-size:21px}
+header p{font-size:12px;color:#b9d0ed;margin-top:5px}
+.container{padding:25px 5%;max-width:1500px;margin:auto}
+.welcome{margin-bottom:22px}
+.welcome h1{font-size:25px;margin-bottom:8px}
+.welcome p{color:#718096}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{background:white;padding:20px;border-radius:12px;
+box-shadow:0 3px 14px #1c31500d}
+.stat{font-size:27px;font-weight:bold;margin:12px 0}
+.muted{font-size:13px;color:#718096}
+.green{color:#15966a}.orange{color:#d78a25}
+.red{color:#dc5353}.blue{color:#3477d4}
+.section{margin-top:25px}
+.section h2{font-size:19px;margin-bottom:15px}
+.layout{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.bar-row{margin:17px 0}
+.bar-label{display:flex;justify-content:space-between;
+font-size:13px;margin-bottom:7px}
+.bar{height:10px;background:#edf1f7;border-radius:10px;overflow:hidden}
+.fill{height:100%;border-radius:10px;background:#377bd5}
+select,input,textarea{padding:11px;border:1px solid #dce3ee;
+border-radius:7px;font-size:14px;background:white;max-width:100%}
+button{border:0;border-radius:7px;padding:11px 17px;
+background:#286bc4;color:white;cursor:pointer;font-weight:bold}
+button:hover{background:#174f99}
+button.secondary{background:#e9f1fc;color:#286bc4}
+button.danger{background:#d95353}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #edf0f5;
+font-size:13px}
+th{color:#61718a;background:#f7f9fc}
+.table-wrap{overflow-x:auto}
+.status{padding:5px 9px;border-radius:20px;font-size:11px;
+background:#fff0d9;color:#a46a16}
+.status.resolved{background:#e1f7eb;color:#15814c}
+.status.review{background:#e5efff;color:#286bc4}
+.recommend{border-left:4px solid #3477d4;padding:13px;
+background:#f4f8ff;border-radius:5px;margin:12px 0;font-size:14px}
+textarea{width:100%;min-height:100px;margin:10px 0}
+footer{text-align:center;padding:25px;color:#8290a5;font-size:12px}
+@media(max-width:800px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.layout{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+.grid{grid-template-columns:1fr}
+.container{padding:18px 4%}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <h2>🏛 MP Smart Grievance Analytics</h2>
+  <p>Madhya Pradesh | AI-Powered Public Service Analytics</p>
+ </div>
+ <div>ADMIN PANEL | DEMO</div>
+</header>
+
+<main class="container">
+
+<div class="welcome">
+ <h1>Grievance Intelligence Dashboard</h1>
+ <p>Identify recurring problems. Discover root causes.
+ Recommend preventive actions.</p>
+</div>
+
+<div class="grid">
+ <div class="card">
+  <div class="muted">Total Complaints</div>
+  <div class="stat blue" id="total">1,250</div>
+  <div class="muted">Sample dataset</div>
+ </div>
+ <div class="card">
+  <div class="muted">Pending Complaints</div>
+  <div class="stat orange" id="pending">320</div>
+  <div class="muted">Awaiting resolution</div>
+ </div>
+ <div class="card">
+  <div class="muted">Resolved Complaints</div>
+  <div class="stat green" id="resolved">850</div>
+  <div class="muted">Marked resolved</div>
+ </div>
+ <div class="card">
+  <div class="muted">Repeat Complaints</div>
+  <div class="stat red" id="repeat">80</div>
+  <div class="muted">Require investigation</div>
+ </div>
+</div>
+
+<div class="section layout">
+
+ <div class="card">
+  <h2>Department-wise Complaints</h2>
+  <div id="departmentChart"></div>
+ </div>
+
+ <div class="card">
+  <h2>Potential Root Causes</h2>
+  <div class="recommend">
+   <b>Water Supply</b>
+   <p>Repeated water supply complaints.
+   Investigate maintenance and supply schedules.</p>
+  </div>
+  <div class="recommend">
+   <b>Electricity</b>
+   <p>Repeated power complaints.
+   Review local maintenance records.</p>
+  </div>
+  <div class="recommend">
+   <b>Road Department</b>
+   <p>Road repair complaints.
+   Inspect recurring problem locations.</p>
+  </div>
+ </div>
+
+</div>
+
+<div class="section card">
+ <h2>Complaint Management</h2>
+ <div class="actions">
+  <input id="search" placeholder="Search complaint or district..."
+   oninput="renderTable()">
+  <select id="filter" onchange="renderTable()">
+   <option value="All">All Departments</option>
+   <option>Water Supply</option>
+   <option>Electricity</option>
+   <option>Road</option>
+   <option>Health</option>
+  </select>
+ </div>
+
+ <div class="table-wrap">
+  <table>
+   <thead>
+    <tr>
+     <th>ID</th><th>District</th><th>Department</th>
+     <th>Complaint</th><th>Status</th><th>Repeat</th>
+    </tr>
+   </thead>
+   <tbody id="complaintTable"></tbody>
+  </table>
+ </div>
+</div>
+
+<div class="section card">
+ <h2>AI Complaint Analyzer (Demo)</h2>
+ <p class="muted">Enter a sample complaint in Hindi or English.</p>
+ <textarea id="complaintText"
+ placeholder="Example: हमारे क्षेत्र में कई दिनों से पानी नहीं आ रहा है।"></textarea>
+ <button onclick="analyzeComplaint()">Analyze Complaint</button>
+ <div id="analysisResult"></div>
+</div>
+
+<div class="section card">
+ <h2>Preventive Action Recommendations</h2>
+ <p class="muted">Suggested actions based on demo complaint patterns.</p>
+ <div class="recommend">
+  <b>Action 1:</b> Investigate locations with repeated complaints.
+ </div>
+ <div class="recommend">
+  <b>Action 2:</b> Review departmental service standards.
+ </div>
+ <div class="recommend">
+  <b>Action 3:</b> Track whether preventive actions reduce repeat complaints.
+ </div>
+ <div class="recommend">
+  <b>Action 4:</b> Ask officers to review and validate AI findings.
+ </div>
+</div>
+
+</main>
+
+<footer>
+ MP Smart Grievance Analytics | College Project Prototype |
+ Uses fictional demonstration data only
+</footer>
+
+<script>
+const complaints = [
+ {id:101,district:"Bhopal",dept:"Water Supply",
+  text:"Water supply not available",status:"Pending",repeat:"Yes"},
+ {id:102,district:"Indore",dept:"Electricity",
+  text:"Frequent power cuts",status:"Resolved",repeat:"Yes"},
+ {id:103,district:"Jabalpur",dept:"Road",
+  text:"Damaged road",status:"Pending",repeat:"No"},
+ {id:104,district:"Bhopal",dept:"Water Supply",
+  text:"Low water pressure",status:"Pending",repeat:"Yes"},
+ {id:105,district:"Gwalior",dept:"Health",
+  text:"Hospital service delay",status:"Resolved",repeat:"No"},
+ {id:106,district:"Indore",dept:"Road",
+  text:"Road repair required",status:"Resolved",repeat:"Yes"},
+ {id:107,district:"Ujjain",dept:"Electricity",
+  text:"Electricity interruption",status:"Pending",repeat:"No"},
+ {id:108,district:"Bhopal",dept:"Health",
+  text:"Medicine availability issue",status:"Resolved",repeat:"No"}
+];
+
+function renderTable(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const filter=document.getElementById("filter").value;
+
+ const data=complaints.filter(c=>
+  (filter==="All"||c.dept===filter) &&
+  (c.district.toLowerCase().includes(search)||
+   c.text.toLowerCase().includes(search)||
+   c.id.toString().includes(search))
+ );
+
+ document.getElementById("complaintTable").innerHTML=
+ data.map(c=>`
+ <tr>
+  <td>${c.id}</td>
+  <td>${c.district}</td>
+  <td>${c.dept}</td>
+  <td>${c.text}</td>
+  <td><span class="status ${c.status==="Resolved"?"resolved":""}">
+  ${c.status}</span></td>
+  <td>${c.repeat}</td>
+ </tr>`).join("") || 
+ '<tr><td colspan="6">No complaints found.</td></tr>';
+}
+
+const departments=[
+ {name:"Water Supply",value:85},
+ {name:"Electricity",value:70},
+ {name:"Road",value:55},
+ {name:"Health",value:35}
+];
+
+document.getElementById("departmentChart").innerHTML=
+departments.map(d=>`
+ <div class="bar-row">
+  <div class="bar-label">
+   <span>${d.name}</span><b>${d.value}%</b>
+  </div>
+  <div class="bar">
+   <div class="fill" style="width:${d.value}%"></div>
+  </div>
+ </div>`).join("");
+
+function analyzeComplaint(){
+ const text=document.getElementById("complaintText").value.trim();
+ const result=document.getElementById("analysisResult");
+
+ if(!text){
+  result.innerHTML="<p>Please enter a complaint first.</p>";
+  return;
+ }
+
+ const t=text.toLowerCase();
+ let department="General";
+ let cause="Needs manual review";
+ let action="Send for departmental review";
+
+ if(t.includes("पानी")||t.includes("water")){
+  department="Water Supply";
+  cause="Possible water supply or pipeline issue";
+  action="Review water supply schedules and maintenance";
+ }
+ else if(t.includes("बिजली")||t.includes("electricity")||t.includes("power")){
+  department="Electricity";
+  cause="Possible electricity interruption";
+  action="Review local power maintenance records";
+ }
+ else if(t.includes("सड़क")||t.includes("road")){
+  department="Road";
+  cause="Possible road maintenance issue";
+  action="Arrange a location inspection";
+ }
+ else if(t.includes("अस्पताल")||t.includes("health")){
+  department="Health";
+  cause="Possible healthcare service issue";
+  action="Review service availability and staffing";
+ }
+
+ result.innerHTML=`
+ <div class="recommend">
+  <h3>Analysis Result</h3><br>
+  <p><b>Department:</b> ${department}</p><br>
+  <p><b>Possible Root Cause:</b> ${cause}</p><br>
+  <p><b>Suggested Intervention:</b> ${action}</p><br>
+  <p><b>Review Status:</b> Human verification required</p>
+ </div>`;
+}
+
+renderTable();
+</script>
+</body>
+</html>

@@ -36,6 +36,10 @@ button:hover{filter:brightness(.95)}button.secondary{background:#e2e8f0;color:#1
 @media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
 @media(max-width:520px){.stats{grid-template-columns:1fr 1fr}.stat-value{font-size:24px}form .fields{grid-template-columns:1fr}.field.full{grid-column:auto}.wrap{padding:0 11px}}
 </style>
+  <link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 <header>
@@ -217,6 +221,37 @@ document.getElementById("exportCsv").addEventListener("click",()=>{
  const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mp-grievance-demo-export.csv";a.click();URL.revokeObjectURL(url);
 });
 render();
+</script>
+  <h2>MP Grievance Map</h2>
+
+<div id="grievanceMap"
+style="height:450px;width:100%;border-radius:12px;">
+</div>
+
+<script>
+const map = L.map("grievanceMap").setView(
+  [23.2599, 77.4126], 6
+);
+
+L.tileLayer(
+  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {
+    attribution: "© OpenStreetMap contributors"
+  }
+).addTo(map);
+
+L.marker([23.2599, 77.4126])
+  .addTo(map)
+  .bindPopup("Bhopal - Demo Complaint")
+  .openPopup();
+
+L.marker([22.7196, 75.8577])
+  .addTo(map)
+  .bindPopup("Indore - Demo Complaint");
+
+L.marker([26.2183, 78.1828])
+  .addTo(map)
+  .bindPopup("Gwalior - Demo Complaint");
 </script>
 </body>
 </html>'''

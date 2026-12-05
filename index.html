@@ -1,3 +1,4 @@
+
 from pathlib import Path
 
 html = r'''<!DOCTYPE html>
@@ -56,6 +57,7 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <div class="card"><div class="stat-label">Possible repeat cases</div><div class="stat-value" id="repeatCount">0</div><div class="stat-note">Similar issue/location signals</div></div>
   </section>
 
+
   <section class="grid2">
     <div class="panel">
       <h2>Register a grievance / शिकायत दर्ज करें</h2>
@@ -72,6 +74,11 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
           </div>
           <div class="field"><label for="status">Initial status</label><select id="status"><option>Pending</option><option>In Progress</option><option>Resolved</option></select></div>
           <div class="field full"><label for="description">Complaint description / शिकायत का विवरण *</label><textarea id="description" required maxlength="1000" placeholder="Describe the issue in Hindi or English..."></textarea></div>
+          <div class="field full">
+  <label for="complaintPhoto">Upload Complaint Photo / शिकायत की फोटो</label>
+  <input type="file" id="complaintPhoto" accept="image/png,image/jpeg,image/webp">
+  <small>Only JPG, PNG or WEBP images (Max 5 MB)</small>
+</div>
         </div>
         <div class="actions"><button type="submit">Analyse & Save Complaint</button><button type="reset" class="secondary">Clear form</button></div>
         <div class="message" id="formMessage" aria-live="polite"></div>
@@ -83,7 +90,6 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
       <div class="actions"><button class="secondary" id="runAnalysis">Refresh AI analysis</button><button class="secondary" id="exportCsv">Export CSV</button></div>
     </div>
   </section>
-
   <section class="grid2">
     <div class="panel"><h2>Complaints by department</h2><div id="departmentChart"></div></div>
     <div class="panel"><h2>Issue / root-cause clusters</h2><div id="categoryChart"></div></div>
@@ -343,7 +349,6 @@ window.updateGrievanceMap();
 setTimeout(function() {
   grievanceMap.invalidateSize();
 }, 300);
-</script>
 
 </script>
 </body>
